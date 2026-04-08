@@ -1,0 +1,242 @@
+\documentclass[10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{xcolor}
+
+\geometry{letterpaper, margin=1in}
+
+% General style
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.24em}
+\setlist[itemize]{itemsep=0.08em, topsep=0.10em}
+\setlist[enumerate]{itemsep=0.10em, topsep=0.10em}
+
+% Custom commands
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\resp}[1]{\vspace*{#1}}
+\newcommand{\linea}{\par\noindent\rule{\linewidth}{0.4pt}}
+\newcommand{\sugerencia}[1]{%
+\par\smallskip
+\noindent\begingroup
+\setlength{\fboxsep}{6pt}%
+\colorbox{grisclaro}{%
+\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\footnotesize\textbf{Sugerencia.} #1}%
+}%
+\endgroup
+\par\smallskip
+}
+
+\definecolor{azulUP}{RGB}{24,53,93}
+\definecolor{grisclaro}{RGB}{242,244,247}
+\definecolor{rojosuave}{RGB}{170,70,70}
+\definecolor{verdesuave}{RGB}{60,120,90}
+
+\raggedbottom
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{Universidad Nacional Autónoma de México}} \\
+    {\large FES-Acatlán, MAC}.  
+    {Examen Parcial 2} \\
+    \vspace{0.04cm}
+    {\large Dr. César Galindo}
+\end{center}
+
+\vspace{0.3cm}
+
+\noindent
+\textbf{Nombre del alumno:} Buenrostro Sarahi \hrulefill \hspace{0.02\textwidth}
+\textbf{No. de cuenta:} 321174026 \hrulefill \hspace{0.02\textwidth}
+\textbf{Fecha:} 02 de April de 2026 
+
+\vspace{0.2cm}
+
+\hrulefill
+
+\vspace{0.5cm}
+
+\noindent\textbf{Nota.} Toma tu número de cuenta y con cada dígito, realiza una muestra ordenada de 9 dígitos. En todo el examen, ``entero más cercano'' significa redondeo natural; en caso de empate, redondee hacia arriba.
+
+\vspace{0.3cm}
+
+A partir de su muestra ordenada, calcule la media muestral, la varianza muestral y la mediana.
+
+\sugerencia{\[\bar x=\frac{1}{n}\sum_{i=1}^n x_i,\qquad s^2=\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar x)^2,\qquad m=x_{(5)}.\]}
+
+\textbf{Definición (Estadísticos de Orden):} Si $X_1, X_2, \dots, X_n$ son observaciones, los estadísticos de orden $X_{(1)} \le X_{(2)} \le \dots \le X_{(n)}$ resultan de la ordenación ascendente de la muestra.
+
+Para la muestra generada a partir del número de cuenta (tamaño $n=9$): $\{3, 2, 1, 1, 7, 4, 0, 2, 6\}$.
+El arreglo ordenado es:
+\[ x_{(1)}=0, x_{(2)}=1, x_{(3)}=1, x_{(4)}=2, x_{(5)}=2, x_{(6)}=3, x_{(7)}=4, x_{(8)}=6, x_{(9)}=7 \]
+
+\begin{itemize}
+    \item \textbf{Media muestral empírica ($\bar{x}$):}
+    \[ \bar{x} = \frac{26}{9} = \frac{26}{9} \approx 2.889 \]
+    
+    \item \textbf{Varianza muestral empírica ($s^2$):} Utilizando la fórmula computacional $s^2 = \frac{1}{n-1}\left(\sum_{i=1}^n x_i^2 - n\bar{x}^2\right)$:
+    \[ \sum_{i=1}^{9} x_i^2 = 120 \]
+    Sustituyendo el valor exacto de $\bar{x}$:
+    \[ s^2 = \frac{1}{8} \left( 120 - 9 \left(\frac{26}{9}\right)^2 \right) = \frac{1}{8} \left( 120 - 9 \left(\frac{676}{81}\right) \right) = \frac{1}{8} \left( 120 - \frac{676}{9} \right) \]
+    Desarrollando la fracción:
+    \[ s^2 = \frac{1}{8} \left( \frac{1080 - 676}{9} \right) = \frac{1}{8} \left( \frac{404}{9} \right) = \frac{101}{18} \approx 5.611 \]
+    
+    \item \textbf{Mediana ($m$):} Corresponde al estadístico $x_{((n+1)/2)}$.
+    \[ m = x_{(5)} = 2 \]
+\end{itemize}
+
+\linea
+
+\subsection*{Caminata A -- basada en la media}
+
+Sea $d_A$ el entero más cercano a $\bar x$ y defina $p_A = \frac{d_A}{10}$.
+Considere la caminata aleatoria $\{S_n^{(A)}\}_{n\ge 0}$ en $\Z$, con $S_0^{(A)}=0$ e incrementos i.i.d. $X_i$ dados por $P(X_i=+1)=p_A$, $P(X_i=-1)=1-p_A$.
+
+\begin{enumerate}[label=A:, leftmargin=1cm]
+    \item Escriba explícitamente el valor de $p_A$. Calcule $\E[X_1]$ y calcule $\Var(X_1)$.
+\end{enumerate}
+
+Dado que $\bar{x} \approx 2.889$, el entero más cercano es $d_A = 3$. Por tanto:
+\[ p_A = \frac{3}{10} = 0.3 \]
+
+Por el teorema del estadístico inconsciente (LOTUS):
+\begin{align*}
+    \E[X_1] &= (1)(0.3) + (-1)(0.7) = -0.4 \\
+    \E[X_1^2] &= (1)^2(0.3) + (-1)^2(0.7) = 1 \\
+    \Var(X_1) &= \E[X_1^2] - (\E[X_1])^2 = 1 - (-0.4)^2 = 0.84
+\end{align*}
+
+\linea
+
+\subsection*{Caminata B -- basada en la varianza muestral}
+
+Sea $k = \max\{1,\,\text{entero más cercano a } s^2\}$.
+Defina una segunda caminata aleatoria $\{S_n^{(B)}\}_{n\ge0}$ con incrementos i.i.d. $Y_i$ dados por $P(Y_i=+1)=p_B:=\frac{k+1}{k+2}$, $P(Y_i=-1)=q_B:=\frac{1}{k+2}$.
+
+\begin{enumerate}[label=B:, leftmargin=1cm]
+    \item Escriba el valor de $k$ y calcule $\E[Y_1]$.  Calcule $\Var(Y_1)$.
+\end{enumerate}
+
+Dado que $s^2 \approx 5.611$, el entero más cercano es $6$. Así, $k = \max\{1, 6\} = 6$.
+Las probabilidades de transición son $p_B = \frac{7}{8}$ y $q_B = \frac{1}{8}$.
+
+\begin{align*}
+    \E[Y_1] &= (1)\left(\frac{7}{8}\right) + (-1)\left(\frac{1}{8}\right) = \frac{3}{4} \\
+    \E[Y_1^2] &= (1)^2\left(\frac{7}{8}\right) + (-1)^2\left(\frac{1}{8}\right) = 1 \\
+    \Var(Y_1) &= \E[Y_1^2] - (\E[Y_1])^2 = 1 - \left(\frac{3}{4}\right)^2 = \frac{7}{16}
+\end{align*}
+
+\linea
+
+\subsection*{Caminata C -- basada en la mediana}
+
+Sea $m$ la mediana de la muestra y defina $q_C=\frac{m}{10}$, $p_C=r_C=\frac{1-q_C}{2}$.
+Considere ahora la caminata $\{S_n^{(C)}\}_{n\ge0}$ con incrementos i.i.d. $Z_i$ dados por $P(Z_i=+1)=p_C$, $P(Z_i=0)=q_C$, $P(Z_i=-1)=r_C$.
+
+\begin{enumerate}[label=C:, leftmargin=1cm]
+    \item Escriba explícitamente $(p_C,q_C,r_C)$ y verifique que $p_C+q_C+r_C=1$. Calcule $\E[Z_1]$ y $\Var(Z_1)$.
+\end{enumerate}
+
+Con $m=2$, tenemos $q_C = 0.2$. En consecuencia, $p_C = r_C = \frac{1 - 0.2}{2} = 0.40$.
+El vector de probabilidades es $(p_C, q_C, r_C) = (0.40, 0.2, 0.40)$.
+Verificación de la medida: $0.40 + 0.2 + 0.40 = 1$.
+
+\begin{align*}
+    \E[Z_1] &= (1)(0.40) + (0)(0.2) + (-1)(0.40) = 0 \\
+    \E[Z_1^2] &= (1)^2(0.40) + (0)^2(0.2) + (-1)^2(0.40) = 0.8 \\
+    \Var(Z_1) &= \E[Z_1^2] - (\E[Z_1])^2 = 0.8 - 0^2 = 0.8
+\end{align*}
+
+\linea
+
+\subsection*{Recurrencia y transitoriedad} 
+
+Para cada caminata, \textbf{Caminata A}, \textbf{Caminata B} y \textbf{Caminata C}, determine si el juego es \textbf{recurrente} o \textbf{transitorio} en $\Z$. 
+
+\vspace{0.3cm}
+
+\textbf{Teorema (Criterio de Recurrencia en $\Z$ / Chung-Fuchs):} Para una caminata aleatoria homogénea $S_n = \sum W_i$ en $\Z$ con incrementos i.i.d. en $L^1$:
+\begin{itemize}
+    \item Si $\E[W_1] \neq 0$, por la Ley Fuerte de los Grandes Números, $\frac{S_n}{n} \to \E[W_1]$ c.s., lo que implica que $|S_n| \to \infty$ c.s. La caminata visita el origen un número finito de veces, siendo \textbf{transitoria}.
+    \item Si $\E[W_1] = 0$ y adicionalmente la varianza es finita ($0 < \Var(W_1) < \infty$), el Teorema Central del Límite garantiza fluctuaciones del orden de $\sqrt{n}$, asegurando que $\sum_{n=1}^\infty P(S_n = 0) = \infty$. Por el criterio de Chung-Fuchs, el estado $0$ (y todo $\Z$) es \textbf{recurrente}.
+\end{itemize}
+
+Aplicando este criterio riguroso:
+\begin{itemize}
+    \item \textbf{Caminata A:} $\E[X_1] = -0.4 \implies$ \textbf{Transitoria}.
+    \item \textbf{Caminata B:} $\E[Y_1] = \frac{3}{4} \implies$ \textbf{Transitoria}.
+    \item \textbf{Caminata C:} $\E[Z_1] = 0$ y $\Var(Z_1) = 0.8 < \infty \implies$ \textbf{Recurrente}.
+\end{itemize}
+
+\linea
+
+Escriba claramente la filtración natural
+\[
+\F_n^{(A)}=\sigma(X_1,\dots,X_n),\qquad
+\F_n^{(B)}=\sigma(Y_1,\dots,Y_n),\qquad
+\F_n^{(C)}=\sigma(Z_1,\dots,Z_n),
+\]
+según corresponda.
+
+\textbf{Definición (Martingala):} Un proceso adaptado $\{M_n\}_{n \ge 0}$ es una martingala respecto a $\{\F_n\}_{n \ge 0}$ si satisface la condición de integrabilidad ($\E[|M_n|] < \infty$) y la propiedad de martingala ($\E[M_{n+1} \mid \F_n] = M_n$ casi seguramente). Utilizaremos las propiedades de linealidad y de independencia respecto a la $\sigma$-álgebra del pasado.
+
+\subsection*{Juego A}
+
+\begin{enumerate}[label=A\arabic*:, leftmargin=1cm]
+    \item Encuentre una constante $c_A$ tal que $M_n^{(A)} = S_n^{(A)} - c_A n$ sea una martingala respecto de la filtración natural.
+\end{enumerate}
+
+\textbf{Integrabilidad:} Puesto que $|X_i| \le 1$, la caminata está acotada por $|S_n^{(A)}| \le n$. Entonces, $|M_n^{(A)}| \le n(1 + |c_A|)$, asegurando que $\E[|M_n^{(A)}|] < \infty$.
+
+\textbf{Propiedad de Martingala:} 
+\[ \E[S_{n+1}^{(A)} - c_A(n+1) \mid \F_n^{(A)}] = \E[S_n^{(A)} + X_{n+1} - c_A n - c_A \mid \F_n^{(A)}] \]
+Como $S_n^{(A)}$ y las constantes son $\F_n^{(A)}$-medibles y $X_{n+1}$ es independiente:
+\[ = S_n^{(A)} - c_A n - c_A + \E[X_{n+1}] \]
+Para igualar a $M_n^{(A)}$, requerimos que el término residual se anule:
+\[ - c_A + \E[X_1] = 0 \implies c_A = \E[X_1] = -0.4 \]
+
+\subsection*{Juego B}
+
+\begin{enumerate}[label=B\arabic*:, leftmargin=1cm]
+    \item Encuentre un valor $\theta\neq 1$ tal que $M_n^{(B)} = \theta^{S_n^{(B)}}$ sea una martingala.
+\end{enumerate}
+
+\textbf{Integrabilidad:} Dado que los incrementos $Y_i \in \{-1, 1\}$, se tiene $|S_n^{(B)}| \le n$. Para cualquier $\theta > 0$, la variable $M_n^{(B)}$ está casi seguramente acotada por $0 < M_n^{(B)} \le \max(\theta^n, \theta^{-n}) < \infty$. Al estar determinísticamente acotada en cada paso $n$, su esperanza es finita.
+
+\textbf{Propiedad de Martingala:}
+\[ \E[\theta^{S_{n+1}^{(B)}} \mid \F_n^{(B)}] = \E[\theta^{S_n^{(B)}} \theta^{Y_{n+1}} \mid \F_n^{(B)}] = \theta^{S_n^{(B)}} \E[\theta^{Y_{n+1}}] = M_n^{(B)} \E[\theta^{Y_1}] \]
+Para que la ecuación se cumpla, requerimos $\E[\theta^{Y_1}] = 1$:
+\[ \theta^1 P(Y_1 = 1) + \theta^{-1} P(Y_1 = -1) = 1 \implies \frac{7}{8}\theta + \frac{\frac{1}{8}}{\theta} = 1 \]
+Multiplicando por $(8)\theta$ obtenemos:
+\[ 7\theta^2 - (8)\theta + 1 = 0 \implies (7\theta - 1)(\theta - 1) = 0 \]
+La raíz $\theta = 1$ genera la solución trivial estocásticamente constante ($M_n = 1$). Buscando la solución no trivial dictada por el enunciado ($\theta \neq 1$), obtenemos:
+\[ \theta = \frac{1}{7} \]
+
+\subsection*{Juego C}
+
+\begin{enumerate}[label=C\arabic*:, leftmargin=1cm]
+    \item Verifique que $M_n^{(C)} = \bigl(S_n^{(C)}\bigr)^2 - \sigma_C^2 n$ es una martingala, aquí $\sigma_C^2 = \Var(Z_1)$.
+\end{enumerate}
+
+\textbf{Integrabilidad:} Por la desigualdad triangular, $\E[|M_n^{(C)}|] \le \E[(S_n^{(C)})^2] + \sigma_C^2 n$. Como $S_n^{(C)}$ es una suma de incrementos i.i.d. con $\E[Z_i]=0$, la varianza de la suma es la suma de las varianzas: $\E[(S_n^{(C)})^2] = \Var(S_n^{(C)}) = n\Var(Z_1) = n\sigma_C^2$.
+Por lo tanto, $\E[|M_n^{(C)}|] \le 2n\sigma_C^2 < \infty$.
+
+\textbf{Propiedad de Martingala:} Expandimos el término $(S_n^{(C)} + Z_{n+1})^2$:
+\[ \E[(S_{n+1}^{(C)})^2 - \sigma_C^2(n+1) \mid \F_n^{(C)}] = \E[(S_n^{(C)})^2 + 2S_n^{(C)}Z_{n+1} + Z_{n+1}^2 - \sigma_C^2 n - \sigma_C^2 \mid \F_n^{(C)}] \]
+Aplicando la medibilidad de la información presente $\F_n^{(C)}$ y la independencia del futuro $Z_{n+1}$:
+\[ = (S_n^{(C)})^2 - \sigma_C^2 n - \sigma_C^2 + 2S_n^{(C)}\E[Z_{n+1}] + \E[Z_{n+1}^2] \]
+Sustituyendo $\E[Z_{n+1}] = 0$ y $\E[Z_{n+1}^2] = \Var(Z_1) = \sigma_C^2$:
+\[ = (S_n^{(C)})^2 - \sigma_C^2 n - \sigma_C^2 + 2S_n^{(C)}(0) + \sigma_C^2 = (S_n^{(C)})^2 - \sigma_C^2 n = M_n^{(C)} \]
+Esto demuestra formalmente que $M_n^{(C)}$ es una martingala respecto a su filtración natural.
+
+\end{document}

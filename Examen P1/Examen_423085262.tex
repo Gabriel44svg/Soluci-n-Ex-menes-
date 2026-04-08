@@ -1,0 +1,350 @@
+\documentclass[12pt, letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish, es-tabla]{babel}
+\usepackage{amsmath, amsthm, amssymb, mathrsfs}
+\usepackage{geometry}
+\geometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+
+% Librerías para el grafo
+\usepackage{tikz}
+\usetikzlibrary{automata, positioning, arrows.meta, babel}
+
+% Entornos formales
+\newtheorem{theorem}{Teorema}
+\newtheorem{definition}{Definición}
+\newtheorem{lemma}{Lema}
+\newtheorem{proposition}{Proposición}
+
+\title{\textbf{Examen Procesos Estocásticos - Parcial I}}
+\author{ \\  423085262\textbf{Número de cuenta:} 423085262}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Definición Preliminar del Espacio de Probabilidad}
+
+Sea $(\Omega, \mathcal{F}, \mathbb{P})$ un espacio de probabilidad y $I = \{1, 2, 3\}$ un espacio de estados finito dotado de la $\sigma$-álgebra discreta $\mathcal{P}(I)$. Definimos el proceso estocástico $X = (X_n)_{n \in \mathbb{N}_0}$ adaptado a su filtración natural $\mathcal{F}_n = \sigma(X_0, \dots, X_n)$.
+
+Evaluando los escalares del número de cuenta proporcionado: $a_1=4, a_2=2, a_3=3, a_4=0, a_5=8, a_6=5$.
+
+\vspace{0.5cm}
+\hrule
+\vspace{0.5cm}
+
+\section*{Ejercicio 1}
+\textbf{Pregunta:} Considere la matriz que acaba de construir.
+a) Demuestre que $p_1+p_2=1$, $p_3+p_4=1$, $p_5+p_6=1$. Deduzca que la matriz P es estocástica. Calcule explícitamente P usando su número de cuenta.
+
+\vspace{0.3cm}
+\textbf{Solución:}
+\begin{definition}[Matriz Estocástica]
+Una matriz $P = (p_{ij})_{i,j \in I}$ se denomina matriz estocástica (o matriz de transición de Markov) si satisface:
+1. $p_{ij} \ge 0$ para todo $i, j \in I$.
+2. $\sum_{j \in I} p_{ij} = 1$ para todo $i \in I$.
+\end{definition}
+Procedemos a sustituir los valores de los escalares $a_k$ en las fórmulas para los coeficientes del núcleo de transición de Markov $K: I \times \mathcal{P}(I) \to [0,1]$. Realizamos el cálculo paso a paso:
+
+Para la primera fila (desde el estado 1):
+\begin{align*}
+p_1 &= \frac{a_1+1}{a_1+a_2+2} = \frac{4+1}{4+2+2} = \frac{5}{8}, \\[4pt]
+p_2 &= \frac{a_2+1}{a_1+a_2+2} = \frac{2+1}{4+2+2} = \frac{3}{8}.
+\end{align*}
+
+Para la segunda fila (desde el estado 2):
+\begin{align*}
+p_3 &= \frac{a_3+1}{a_3+a_4+2} = \frac{3+1}{3+0+2} = \frac{4}{5}, \\[4pt]
+p_4 &= \frac{a_4+1}{a_3+a_4+2} = \frac{0+1}{3+0+2} = \frac{1}{5}.
+\end{align*}
+
+Para la tercera fila (desde el estado 3):
+\begin{align*}
+p_5 &= \frac{a_5+1}{a_5+a_6+2} = \frac{8+1}{8+5+2} = \frac{3}{5}, \\[4pt]
+p_6 &= \frac{a_6+1}{a_5+a_6+2} = \frac{5+1}{8+5+2} = \frac{2}{5}.
+\end{align*}
+
+Para demostrar que $P$ es una matriz estocástica, debemos comprobar que la suma de las probabilidades de transición desde cualquier estado $i$ hacia todos los estados $j \in I$ es exactamente igual a 1. Es decir, $\sum_{j\in I}P(i,j)=1$:
+
+\begin{itemize}
+    \item \textbf{Fila 1:} $p_1+p_2 = \frac{5}{8} + \frac{3}{8} = 1$.
+    \item \textbf{Fila 2:} $p_3+p_4 = \frac{4}{5} + \frac{1}{5} = 1$.
+    \item \textbf{Fila 3:} $p_5+p_6 = \frac{3}{5} + \frac{2}{5} = 1$.
+\end{itemize}
+
+Como todas las entradas son no negativas ($P(i,j) \ge 0$) y las sumas por fila son 1, deducimos formalmente que $P$ es una matriz estocástica. Construyendo la matriz con estos coeficientes y rellenando con ceros las transiciones no definidas, obtenemos:
+\[
+P = \begin{pmatrix} \frac{5}{8} & \frac{3}{8} & 0 \\[4pt] 0 & \frac{4}{5} & \frac{1}{5} \\[4pt] \frac{3}{5} & 0 & \frac{2}{5} \end{pmatrix}.
+\]
+
+\vspace{0.5cm}
+\hrule
+\vspace{0.5cm}
+
+\section*{Ejercicio 2}
+\textbf{Pregunta:} Considere la cadena de Markov con matriz de transición P.
+a) Dibuje el grafo de transición.
+b) Determine las clases de comunicación.
+c) Estudie si la cadena es irreducible.
+
+\vspace{0.3cm}
+\textbf{Solución:}
+
+\textbf{a) Grafo de transición:} 
+El soporte del núcleo de transición nos indica las aristas del grafo dirigido $G = (I, E)$. Existe una arista dirigida de $i$ a $j$ si y solo si $P(i,j) > 0$.
+\begin{center}
+\begin{tikzpicture}[->, >={Stealth[round]}, shorten >=1pt, auto, node distance=3.5cm, semithick]
+    \node[state] (1) {1};
+    \node[state] (2) [right of=1] {2};
+    \node[state] (3) [below right of=1] {3};
+
+    \path
+        (1) edge [loop left] node {$\frac{5}{8}$} (1)
+            edge node {$\frac{3}{8}$} (2)
+        (2) edge [loop right] node {$\frac{4}{5}$} (2)
+            edge node {$\frac{1}{5}$} (3)
+        (3) edge [bend left] node {$\frac{3}{5}$} (1)
+            edge [loop below] node {$\frac{2}{5}$} (3);
+\end{tikzpicture}
+\end{center}
+
+\textbf{b) y c) Clases de comunicación e Irreducibilidad:}
+\begin{definition}
+Decimos que el estado $j$ es accesible desde $i$ ($i \to j$) si existe un $n \ge 0$ tal que $P^n(i,j) > 0$. Dos estados se comunican ($i \leftrightarrow j$) si $i \to j$ y $j \to i$. Una cadena de Markov es \textbf{irreducible} si todos sus estados pertenecen a una única clase de comunicación.
+\end{definition}
+
+A partir de las probabilidades de transición en un paso ($n=1$), observamos las siguientes rutas directas:
+\begin{itemize}
+    \item $1 \to 2$ (pues $P_{12} = \frac{3}{8} > 0$)
+    \item $2 \to 3$ (pues $P_{23} = \frac{1}{5} > 0$)
+    \item $3 \to 1$ (pues $P_{31} = \frac{3}{5} > 0$)
+\end{itemize}
+
+Dado que podemos establecer el ciclo $1 \to 2 \to 3 \to 1$, podemos transitar de cualquier estado a cualquier otro en un número finito de pasos. Por ejemplo, para ir de 1 a 3, usamos la ruta $1 \to 2 \to 3$ en $n=2$ pasos, asegurando que $P^2_{13} > 0$. 
+
+Dado que el grafo dirigido asociado es fuertemente conexo, todos los estados se comunican entre sí. Concluimos que la cadena es \textbf{irreducible} y posee una única clase de comunicación: $C=\{1,2,3\}$.
+
+\vspace{0.5cm}
+\hrule
+\vspace{0.5cm}
+
+\section*{Ejercicio 3}
+\textbf{Pregunta:} Calcule la matriz $P^2$ e interprete probabilísticamente las entradas de $P^2$. Además, determine $\mathbb{P}(X_2=3|X_0=1)$.
+
+\vspace{0.3cm}
+\textbf{Solución:}
+\begin{theorem}[Ecuaciones de Chapman-Kolmogorov]
+Para cualesquiera estados $i, j$ y tiempos $n, m \ge 0$, la probabilidad de transición a $n+m$ pasos satisface:
+$P^{n+m}_{ij} = \sum_{k \in I} P^n_{ik} P^m_{kj}$. En notación matricial, $P^{n+m} = P^n P^m$.
+\end{theorem}
+
+Tomemos el teorema de Ecuaciones de Chapman-Kolmogorov $P^{n+m} = P^nP^m$. Para hallar las probabilidades a dos pasos, debemos calcular $P^2 = P \times P$ mediante la convolución discreta (multiplicación fila por columna).
+
+Entonces con eso desarrollamos el producto algebraico explícitamente:
+\[
+P^2 = 
+\begin{pmatrix} \frac{5}{8} & \frac{3}{8} & 0 \\[4pt] 0 & \frac{4}{5} & \frac{1}{5} \\[4pt] \frac{3}{5} & 0 & \frac{2}{5} \end{pmatrix}
+\begin{pmatrix} \frac{5}{8} & \frac{3}{8} & 0 \\[4pt] 0 & \frac{4}{5} & \frac{1}{5} \\[4pt] \frac{3}{5} & 0 & \frac{2}{5} \end{pmatrix}
+\]
+
+Cálculo de las entradas de $P^2$:
+\begin{itemize}
+    \item \textbf{Fila 1:}
+    \begin{align*}
+    (P^2)_{11} &= \left(\frac{5}{8}\right)\left(\frac{5}{8}\right) + \left(\frac{3}{8}\right)(0) + (0)\left(\frac{3}{5}\right) = \frac{25}{64} \\
+    (P^2)_{12} &= \left(\frac{5}{8}\right)\left(\frac{3}{8}\right) + \left(\frac{3}{8}\right)\left(\frac{4}{5}\right) + (0)(0) = \frac{171}{320} \\
+    (P^2)_{13} &= \left(\frac{5}{8}\right)(0) + \left(\frac{3}{8}\right)\left(\frac{1}{5}\right) + (0)\left(\frac{2}{5}\right) = \frac{3}{40}
+    \end{align*}
+    
+    \item \textbf{Fila 2:}
+    \begin{align*}
+    (P^2)_{21} &= (0)\left(\frac{5}{8}\right) + \left(\frac{4}{5}\right)(0) + \left(\frac{1}{5}\right)\left(\frac{3}{5}\right) = \frac{3}{25} \\
+    (P^2)_{22} &= (0)\left(\frac{3}{8}\right) + \left(\frac{4}{5}\right)\left(\frac{4}{5}\right) + \left(\frac{1}{5}\right)(0) = \frac{16}{25} \\
+    (P^2)_{23} &= (0)(0) + \left(\frac{4}{5}\right)\left(\frac{1}{5}\right) + \left(\frac{1}{5}\right)\left(\frac{2}{5}\right) = \frac{6}{25}
+    \end{align*}
+    
+    \item \textbf{Fila 3:}
+    \begin{align*}
+    (P^2)_{31} &= \left(\frac{3}{5}\right)\left(\frac{5}{8}\right) + (0)(0) + \left(\frac{2}{5}\right)\left(\frac{3}{5}\right) = \frac{123}{200} \\
+    (P^2)_{32} &= \left(\frac{3}{5}\right)\left(\frac{3}{8}\right) + (0)\left(\frac{4}{5}\right) + \left(\frac{2}{5}\right)(0) = \frac{9}{40} \\
+    (P^2)_{33} &= \left(\frac{3}{5}\right)(0) + (0)\left(\frac{1}{5}\right) + \left(\frac{2}{5}\right)\left(\frac{2}{5}\right) = \frac{4}{25}
+    \end{align*}
+\end{itemize}
+
+Por lo tanto, la matriz a dos pasos es:
+\[
+P^2 = 
+\begin{pmatrix} \frac{25}{64} & \frac{171}{320} & \frac{3}{40} \\[6pt] \frac{3}{25} & \frac{16}{25} & \frac{6}{25} \\[6pt] \frac{123}{200} & \frac{9}{40} & \frac{4}{25} \end{pmatrix}.
+\]
+
+\textbf{Interpretación probabilística:} Cada entrada $(P^2)_{ij}$ representa la suma de las probabilidades de todas las trayectorias posibles de longitud exacta $n=2$ que comienzan en el estado $i$ y terminan en el estado $j$. Es decir, es la probabilidad de transición condicional $\mathbb{P}(X_2 = j \mid X_0 = i)$.
+
+Para el caso particular solicitado:
+\[
+\mathbb{P}(X_2 = 3 \mid X_0 = 1) = (P^2)_{13} = \frac{3}{40} \approx 0.0750.
+\]
+Notemos que la única ruta posible en 2 pasos para ir de 1 a 3 es la trayectoria $1 \to 2 \to 3$, cuya probabilidad es exactamente $P_{12} \times P_{23} = (\frac{3}{8}) \times (\frac{1}{5}) = \frac{3}{40}$.
+
+\vspace{0.5cm}
+\hrule
+\vspace{0.5cm}
+
+\section*{Ejercicio 4}
+\textbf{Pregunta:} Sea $\pi=(\pi_1,\pi_2,\pi_3)$. Resuelva $\pi P = \pi$ con la condición $\pi_1+\pi_2+\pi_3=1$. Obtenga la distribución estacionaria correspondiente a su número de cuenta.
+
+\vspace{0.3cm}
+\begin{theorem}[Teorema de Perron-Frobenius para Matrices Estocásticas]
+Sea $P$ una matriz estocástica de dimensión $N \times N$ correspondiente a una cadena de Markov finita e irreducible. Entonces:
+\begin{enumerate}
+    \item El radio espectral de $P$ es exactamente $1$, y $\lambda = 1$ es un valor propio algebraicamente simple.
+    \item Todo otro valor propio $\mu$ de $P$ satisface el límite superior $|\mu| \le 1$.
+    \item Existe un único vector propio izquierdo normalizado $\pi = (\pi_1, \dots, \pi_N)$ asociado al valor propio $\lambda = 1$, tal que $\pi_i > 0$ para todo $i$ y $\sum_{i=1}^N \pi_i = 1$. (Esta es la distribución estacionaria única de la cadena).
+    \item Si, además, la cadena es aperiódica (lo que equivale a que la matriz $P$ sea \textit{primitiva}, es decir, existe un entero $m \ge 1$ tal que todas las entradas de $P^m$ son estrictamente positivas), entonces todo otro valor propio $\mu \neq 1$ satisface estrictamente $|\mu| < 1$, lo que garantiza la convergencia geométrica $\lim_{n \to \infty} P^n = \mathbf{1}\pi^T$.
+\end{enumerate}
+\end{theorem}
+
+\vspace{0.3cm}
+Como demostramos en el Ejercicio 2, nuestra matriz $P$ es irreducible, y al ser una matriz de probabilidad, satisface las hipótesis del Teorema de Perron-Frobenius. Por lo tanto, el sistema $\pi P = \pi$ (que corresponde a encontrar el vector propio izquierdo asociado a $\lambda=1$) tiene una solución estrictamente positiva y única bajo la condición de normalización $\sum \pi_i = 1$.
+
+Planteamos el sistema de ecuaciones desarrollando el producto del vector fila $\pi$ por las columnas de $P$:
+\begin{align}
+\pi_1 &= \frac{5}{8}\pi_1 + 0\pi_2 + \frac{3}{5}\pi_3 \label{eq1} \\
+\pi_2 &= \frac{3}{8}\pi_1 + \frac{4}{5}\pi_2 + 0\pi_3 \label{eq2} \\
+\pi_3 &= 0\pi_1 + \frac{1}{5}\pi_2 + \frac{2}{5}\pi_3 \label{eq3}
+\end{align}
+
+Como los renglones de $P$ suman 1, el sistema es linealmente dependiente. Omitiremos la ecuación (\ref{eq3}) y utilizaremos la ecuación de normalización: $\pi_1 + \pi_2 + \pi_3 = 1$.
+
+Despejamos $\pi_3$ en términos de $\pi_1$ a partir de (\ref{eq1}):
+\begin{align*}
+\pi_1 - \frac{5}{8}\pi_1 &= \frac{3}{5}\pi_3 \\
+\pi_3 &= \frac{5}{8}\pi_1
+\end{align*}
+
+Despejamos $\pi_2$ en términos de $\pi_1$ a partir de (\ref{eq2}):
+\begin{align*}
+\pi_2 - \frac{4}{5}\pi_2 &= \frac{3}{8}\pi_1 \\
+\pi_2 &= \frac{15}{8}\pi_1
+\end{align*}
+
+Sustituimos estas expresiones en la ecuación de normalización:
+\begin{align*}
+\pi_1 + \pi_2 + \pi_3 &= 1 \\
+\pi_1 + \frac{15}{8}\pi_1 + \frac{5}{8}\pi_1 &= 1 \\
+\pi_1 \left( 1 + \frac{15}{8} + \frac{5}{8} \right) &= 1 \\
+\pi_1 \left( \frac{7}{2} \right) &= 1 \implies \pi_1 = \frac{2}{7}
+\end{align*}
+
+Ahora que tenemos $\pi_1$, encontramos los demás valores sustituyendo hacia atrás:
+\begin{align*}
+\pi_2 &= \frac{15}{8} \left( \frac{2}{7} \right) = \frac{15}{28} \\[4pt]
+\pi_3 &= \frac{5}{8} \left( \frac{2}{7} \right) = \frac{5}{28}
+\end{align*}
+
+Para verificar la consistencia matemática, comprobamos que se satisfaga la ecuación (\ref{eq3}) que habíamos omitido:
+\[
+\frac{1}{5}\pi_2 + \frac{2}{5}\pi_3 = \frac{1}{5}\left(\frac{15}{28}\right) + \frac{2}{5}\left(\frac{5}{28}\right) = \frac{5}{28} = \pi_3.
+\]
+La verificación es correcta. Por lo tanto, la única distribución estacionaria es:
+\[
+\pi = \left(\frac{2}{7},\ \frac{15}{28},\ \frac{5}{28}\right).
+\]
+
+\vspace{0.5cm}
+\hrule
+\vspace{0.5cm}
+
+\section*{Ejercicio 5}
+\textbf{Pregunta:} Discuta el comportamiento de $P^n$ cuando $n\rightarrow\infty$. Interprete el resultado en términos probabilísticos.
+
+\vspace{0.3cm}
+\textbf{Solución:}
+\begin{theorem}[Teorema Límite / Teorema de Convergencia, Durrett, \textit{Essentials of Stochastic Processes}, Teorema 1.19]
+Supongamos que una cadena de Markov finita es irreducible y aperiódica, con distribución estacionaria $\pi$. Entonces, $\lim_{n \to \infty} P^n_{ij} = \pi_j$ para toda condición inicial $i$.
+\end{theorem}
+Para aplicar los teoremas de convergencia, primero analizamos la aperiodicidad de la cadena. El periodo $d(i)$ de un estado $i$ se define como el máximo común divisor de los instantes en los que el retorno es posible: $d(i) = \text{mcd}\{n \ge 1 : P^n(i,i) > 0\}$.
+
+Observamos que $P_{11} = \frac{5}{8} > 0$. Esto indica que el proceso puede regresar al estado 1 en exactamente 1 paso. Dado que $1 \in \{n \ge 1 : P^n_{11} > 0\}$, el mcd de este conjunto es por definición 1. Así, $d(1)=1$. Como la aperiodicidad es una propiedad de clase y la cadena es irreducible, todos los estados tienen periodo 1. La cadena es \textbf{aperiódica}.
+
+El \textbf{Teorema Ergódico para Cadenas de Markov} establece que para una cadena irreducible, aperiódica y con distribución estacionaria $\pi$ (recurrente positiva), la probabilidad de transición $n$-pasos converge a la probabilidad estacionaria, perdiendo memoria del estado inicial:
+\[
+\lim_{n\to\infty} P^n_{ij} = \pi_j \quad \text{para todo } i,j\in I.
+\]
+
+Matricialmente, esto significa que cuando $n \to \infty$, $P^n$ converge a una matriz cuyas filas son todas idénticas al vector invariante $\pi$:
+\[
+\lim_{n\to\infty} P^n = \mathbf{1}\,\pi^T =
+\begin{pmatrix}
+\frac{2}{7} & \frac{15}{28} & \frac{5}{28}\\[4pt]
+\frac{2}{7} & \frac{15}{28} & \frac{5}{28}\\[4pt]
+\frac{2}{7} & \frac{15}{28} & \frac{5}{28}
+\end{pmatrix}.
+\]
+
+\textbf{Interpretación probabilística:} 
+Cuando observamos el sistema a largo plazo ($n$ grande), la distribución de probabilidad de $X_n$ se estabiliza. Sin importar en qué estado ($X_0$) inició la cadena, la probabilidad incondicional de encontrar al sistema en el estado $j$ se aproximará asintóticamente a $\pi_j$. Además, por la Ley Fuerte de los Grandes Números para Cadenas de Markov, $\pi_j$ representa la fracción promedio de tiempo empírico que el proceso pasará en el estado $j$ a lo largo de una trayectoria infinita.
+
+\vspace{0.5cm}
+\hrule
+\vspace{0.5cm}
+
+\section*{Ejercicio 6}
+\textbf{Pregunta:} Clasificación de estados y tiempos de absorción. Con base en la matriz P obtenida a partir de su número de cuenta, responda:
+a) Clasifique cada estado (1, 2 y 3) como recurrente o transitorio. Justifique su respuesta.
+b) ¿Es la cadena aperiódica? Justifique.
+c) ¿Es la cadena ergódica? Justifique.
+d) Suponga que la cadena inicia en el estado 2. Defina $\tau = \min\{n\ge 0 : X_n \ne 2\}$ como el tiempo de salida del estado 2. Calcule el tiempo esperado $\mathbb{E}[\tau \mid X_0=2]$.
+e) Si la cadena comienza en el estado 1, calcule la probabilidad de que alguna vez alcance el estado 3.
+
+\vspace{0.3cm}
+\textbf{Solución:}
+
+\textbf{a) Recurrencia:} Un estado $i$ es recurrente si la probabilidad de retornar a él alguna vez, dado que inició en $i$, es 1 (es decir, $f_{ii} = 1$). Es un teorema bien conocido que en un espacio de estados finito, no todos los estados pueden ser transitorios. Como nuestra cadena es \textbf{irreducible} (todos los estados pertenecen a la misma clase de comunicación), todos comparten la misma clasificación. Por ende, la existencia de al menos un estado recurrente obliga a que todos lo sean. Los estados 1, 2 y 3 son \textbf{recurrentes positivos}.
+
+\textbf{b) Aperiodicidad:} Como se demostró en el Ejercicio 5, las transiciones de tipo auto-bucle ($P_{ii} > 0$) garantizan retornos en 1 paso, lo que hace que el máximo común divisor de los tiempos de retorno sea 1. Como la cadena es irreducible, la aperiodicidad se transfiere a toda la cadena. La cadena es \textbf{aperiódica}.
+
+\textbf{c) Ergodicidad:} Por definición, una cadena se denomina \textbf{ergódica} si cumple tres condiciones: es irreducible, aperiódica y recurrente positiva. Ya hemos probado exhaustivamente que la cadena en cuestión cumple las tres propiedades. Por consiguiente, la cadena es \textbf{ergódica}.
+
+\textbf{d) Tiempo esperado de salida del estado 2:}
+Definimos la variable aleatoria $\tau = \inf\{n\ge 0 : X_n \neq 2\}$ que mide el número de pasos consecutivos que el proceso permanece en el estado 2 antes de transitar a un estado diferente.
+Condicionado a estar en el estado 2 ($X_0 = 2$), en cada iteración del reloj el sistema ejecuta un ensayo de Bernoulli:
+\begin{itemize}
+    \item "Fracaso" (permanecer en 2) con probabilidad $P_{22} = \frac{4}{5}$.
+    \item "Éxito" (salir de 2) con probabilidad $p = 1 - P_{22} = 1 - \frac{4}{5} = \frac{1}{5}$.
+\end{itemize}
+Dado que el proceso pierde memoria en cada paso (Propiedad de Markov), la cantidad de intentos necesarios para obtener el primer "éxito" sigue una distribución Geométrica con parámetro $p = \frac{1}{5}$.
+El valor esperado de una variable geométrica (contando el intento final de salida) está dado por $1/p$. Por lo tanto:
+\[
+\mathbb{E}_2[\tau] = \frac{1}{p} = \frac{1}{\frac{1}{5}} = 5 = 5.00 \text{ pasos}.
+\]
+
+\textbf{e) Probabilidad de alcanzar el estado 3 desde el estado 1:}
+Sea $h_i = \mathbb{P}( \tau_3 < \infty \mid X_0 = i)$ la probabilidad de alguna vez alcanzar el estado 3 habiendo iniciado en $i$, donde $\tau_3 = \inf\{n \ge 0 : X_n = 3\}$.
+Por definición, si iniciamos en 3, ya estamos ahí, así que $h_3 = 1$.
+Para los demás estados, planteamos el sistema de ecuaciones lineales condicionales (análisis del primer paso), basado en la ley de probabilidad total:
+\begin{align*}
+h_1 &= P_{11}h_1 + P_{12}h_2 + P_{13}h_3 \\
+h_2 &= P_{21}h_1 + P_{22}h_2 + P_{23}h_3
+\end{align*}
+
+Sustituyendo las probabilidades de nuestra matriz $P$:
+\begin{align}
+h_1 &= \frac{5}{8}h_1 + \frac{3}{8}h_2 + 0 \label{h1} \\
+h_2 &= 0 + \frac{4}{5}h_2 + \frac{1}{5}(1) \label{h2}
+\end{align}
+
+Resolvemos la ecuación (\ref{h2}) rigurosamente:
+\begin{align*}
+h_2 - \frac{4}{5}h_2 &= \frac{1}{5} \\
+\frac{1}{5}h_2 &= \frac{1}{5} \implies h_2 = 1
+\end{align*}
+
+Sustituimos $h_2 = 1$ en la ecuación (\ref{h1}):
+\begin{align*}
+h_1 - \frac{5}{8}h_1 &= \frac{3}{8}(1) \\
+\frac{3}{8}h_1 &= \frac{3}{8} \implies h_1 = 1
+\end{align*}
+
+La solución matemática al sistema armónico confirma que la probabilidad $\mathbb{P}_1(\tau_3 < \infty) = 1$. Esto concuerda con el resultado teórico esperado: dado que la cadena es irreducible y recurrente positiva, cualquier estado visita eventualmente a todos los demás con probabilidad 1 (casi seguramente).
+
+\end{document}
